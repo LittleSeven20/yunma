@@ -1,0 +1,481 @@
+/* ============================================
+   胎动记录页 - 遵循《设计规范.md》
+   ============================================ */
+
+.page-container {
+  min-height: 100vh;
+  background-color: #FFF7ED;
+}
+
+/* ---------- 导航栏 ---------- */
+.nav-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  width: 100%;
+  background-color: #FFF7ED;
+}
+
+.nav-spacer {
+  width: 100%;
+}
+
+.nav-content {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.nav-back {
+  position: absolute;
+  left: 24rpx;
+  font-size: 56rpx;
+  color: #9A3412;
+  line-height: 1;
+  width: 60rpx;
+  text-align: center;
+}
+
+.nav-title {
+  flex: 1;
+  text-align: center;
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #9A3412;
+}
+
+/* ---------- 今日概览 ---------- */
+.today-card {
+  margin: 12rpx 32rpx 0;
+  background: linear-gradient(135deg, #FB923C, #F97316);
+  border-radius: 24rpx;
+  padding: 36rpx;
+  color: #FFFFFF;
+  box-shadow: 0 8rpx 24rpx rgba(249, 115, 22, 0.25);
+}
+
+.today-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.today-label {
+  font-size: 24rpx;
+  opacity: 0.85;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.today-count-wrap {
+  display: flex;
+  align-items: baseline;
+}
+
+.today-count {
+  font-size: 72rpx;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.today-unit {
+  font-size: 28rpx;
+  margin-left: 8rpx;
+}
+
+.count-btn {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 36rpx;
+  padding: 16rpx 32rpx;
+  font-size: 28rpx;
+}
+
+.count-btn-icon {
+  font-size: 34rpx;
+  margin-right: 6rpx;
+}
+
+.today-status {
+  margin-top: 24rpx;
+  display: inline-block;
+  font-size: 24rpx;
+  padding: 8rpx 20rpx;
+  border-radius: 20rpx;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ---------- 通用卡片 ---------- */
+.card {
+  margin: 20rpx 32rpx 0;
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+}
+
+.card-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #44403C;
+  display: block;
+  margin-bottom: 28rpx;
+}
+
+/* ---------- 时段分布 ---------- */
+.segment-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+
+.segment-row:last-child {
+  margin-bottom: 0;
+}
+
+.seg-info {
+  width: 120rpx;
+  display: flex;
+  flex-direction: column;
+}
+
+.seg-label {
+  font-size: 26rpx;
+  color: #44403C;
+}
+
+.seg-range {
+  font-size: 20rpx;
+  color: #A8A29E;
+  margin-top: 2rpx;
+}
+
+.seg-bar-track {
+  flex: 1;
+  height: 20rpx;
+  background: #F5F5F4;
+  border-radius: 10rpx;
+  overflow: hidden;
+  margin: 0 16rpx;
+}
+
+.seg-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #FDBA74, #F97316);
+  border-radius: 10rpx;
+  min-width: 4rpx;
+}
+
+.seg-count {
+  width: 48rpx;
+  text-align: right;
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #F97316;
+}
+
+/* ---------- 7天趋势柱状图 ---------- */
+.trend-chart {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  height: 280rpx;
+}
+
+.trend-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+}
+
+.trend-num {
+  font-size: 22rpx;
+  color: #78716C;
+  margin-bottom: 8rpx;
+}
+
+.trend-bar-track {
+  flex: 1;
+  width: 36rpx;
+  display: flex;
+  align-items: flex-end;
+}
+
+.trend-bar-fill {
+  width: 100%;
+  background: linear-gradient(180deg, #FB923C, #F97316);
+  border-radius: 8rpx;
+  min-height: 6rpx;
+  transition: height 0.3s ease;
+}
+
+.trend-bar-fill.empty {
+  background: #E7E5E4;
+}
+
+.trend-label {
+  font-size: 20rpx;
+  color: #A8A29E;
+  margin-top: 12rpx;
+}
+
+/* ---------- 历史列表 ---------- */
+.history-row {
+  display: flex;
+  align-items: center;
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid #F5F5F4;
+}
+
+.history-row:last-child {
+  border-bottom: none;
+}
+
+.history-date {
+  width: 160rpx;
+  font-size: 26rpx;
+  color: #78716C;
+}
+
+.history-bar-track {
+  flex: 1;
+  height: 16rpx;
+  background: #F5F5F4;
+  border-radius: 8rpx;
+  overflow: hidden;
+  margin: 0 16rpx;
+}
+
+.history-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #FDBA74, #F97316);
+  border-radius: 8rpx;
+  min-width: 4rpx;
+}
+
+.history-count {
+  width: 90rpx;
+  text-align: right;
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #F97316;
+}
+
+/* ---------- 科普说明 ---------- */
+.tip-card {
+  margin: 20rpx 32rpx 0;
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+}
+
+.tip-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #44403C;
+  display: block;
+  margin-bottom: 16rpx;
+}
+
+.tip-text {
+  font-size: 24rpx;
+  color: #78716C;
+  line-height: 1.7;
+  display: block;
+}
+
+.tip-note {
+  font-size: 22rpx;
+  color: #A8A29E;
+  display: block;
+  margin-top: 16rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid #F5F5F4;
+}
+
+.bottom-space {
+  height: 40rpx;
+}
+
+/* ---------- 导航栏补录按钮 ---------- */
+.nav-action {
+  position: absolute;
+  right: 32rpx;
+  font-size: 28rpx;
+  color: #F97316;
+}
+
+/* ---------- 补录入口 ---------- */
+.add-entry {
+  display: flex;
+  align-items: center;
+  margin: 20rpx 32rpx 0;
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  padding: 28rpx 32rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+}
+
+.add-entry-icon {
+  font-size: 36rpx;
+  margin-right: 16rpx;
+}
+
+.add-entry-text {
+  flex: 1;
+  font-size: 28rpx;
+  color: #44403C;
+  font-weight: 500;
+}
+
+.add-entry-arrow {
+  font-size: 40rpx;
+  color: #D6D3D1;
+}
+
+/* ---------- 补录弹窗 ---------- */
+.add-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+  visibility: hidden;
+}
+
+.add-modal.show {
+  visibility: visible;
+}
+
+.add-modal .modal-mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.add-modal.show .modal-mask {
+  opacity: 1;
+}
+
+.add-modal .modal-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #FFFFFF;
+  border-radius: 32rpx 32rpx 0 0;
+  padding: 40rpx;
+  padding-bottom: calc(40rpx + env(safe-area-inset-bottom));
+  transform: translateY(100%);
+  transition: transform 0.3s;
+}
+
+.add-modal.show .modal-content {
+  transform: translateY(0);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32rpx;
+}
+
+.modal-title {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #44403C;
+}
+
+.modal-close {
+  font-size: 36rpx;
+  color: #A8A29E;
+  padding: 10rpx;
+}
+
+.form-group {
+  margin-bottom: 28rpx;
+}
+
+.form-label {
+  display: block;
+  font-size: 26rpx;
+  color: #44403C;
+  margin-bottom: 14rpx;
+}
+
+.date-picker {
+  display: flex;
+  align-items: center;
+  background: #FFF7ED;
+  border: 1rpx solid #E7E5E4;
+  border-radius: 16rpx;
+  padding: 20rpx 24rpx;
+}
+
+.date-picker.filled {
+  border-color: #F97316;
+}
+
+.date-icon {
+  font-size: 32rpx;
+  margin-right: 14rpx;
+}
+
+.date-text {
+  flex: 1;
+  font-size: 28rpx;
+  color: #A8A29E;
+}
+
+.date-picker.filled .date-text {
+  color: #44403C;
+  font-weight: 500;
+}
+
+.date-arrow {
+  font-size: 36rpx;
+  color: #D6D3D1;
+}
+
+.form-group input {
+  border: 1rpx solid #E7E5E4;
+  border-radius: 16rpx;
+  padding: 20rpx 24rpx;
+  font-size: 28rpx;
+  background: #FFF7ED;
+}
+
+.form-hint {
+  display: block;
+  font-size: 22rpx;
+  color: #A8A29E;
+  margin-bottom: 28rpx;
+}
+
+.btn-save {
+  width: 100%;
+  background: linear-gradient(135deg, #FB923C, #F97316);
+  color: #FFFFFF;
+  border-radius: 44rpx;
+  padding: 24rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+  border: none;
+}
+
+.btn-save::after {
+  border: none;
+}

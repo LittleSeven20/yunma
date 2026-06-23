@@ -1,0 +1,162 @@
+<view class="page-container">
+  <!-- 状态栏 + 导航栏占位，让内容避开微信胶囊按钮（与首页一致） -->
+  <view class="nav-placeholder" style="height: {{statusBarHeight + navBarHeight}}px;"></view>
+
+  <!-- 标题栏 -->
+  <view class="page-header">
+    <text class="page-title">健康记录</text>
+    <view class="add-btn" bindtap="showRecordPanel">
+      <text class="add-icon">+</text>
+      <text>记录</text>
+    </view>
+  </view>
+
+  <!-- 体重记录 -->
+  <view class="card" bindtap="goToWeight">
+    <view class="card-head">
+      <view class="card-head-left">
+        <view class="card-icon weight-icon">
+          <text>♀</text>
+        </view>
+        <view class="card-titles">
+          <text class="card-title">体重记录</text>
+          <text class="card-sub">共 {{weightCount}} 条记录</text>
+        </view>
+      </view>
+      <view class="card-head-right">
+        <view class="badge">+{{weightChange}}kg/月</view>
+        <text class="arrow">›</text>
+      </view>
+    </view>
+
+    <!-- 迷你折线图（最近7周） -->
+    <view class="weight-chart" wx:if="{{weightChart && !weightChart.empty}}">
+      <image class="weight-chart-img" src="{{weightChart.svg}}" mode="widthFix"/>
+    </view>
+    <view class="chart-empty" wx:else>
+      <text>暂无记录，点击「记录」添加体重</text>
+    </view>
+  </view>
+
+  <!-- 血压记录 -->
+  <view class="card" bindtap="goToBloodPressure">
+    <view class="card-head">
+      <view class="card-head-left">
+        <view class="card-icon bp-icon">
+          <text>🩸</text>
+        </view>
+        <view class="card-titles">
+          <text class="card-title">血压记录</text>
+          <text class="card-sub">最近：{{bpLastTime}}</text>
+        </view>
+      </view>
+      <view class="card-head-right" wx:if="{{bpHasData}}">
+        <view class="badge badge-success">✓ 正常范围</view>
+        <text class="arrow">›</text>
+      </view>
+    </view>
+    <view class="bp-values" wx:if="{{bpHasData}}">
+      <view class="bp-col">
+        <text class="bp-num">{{systolic}}</text>
+        <text class="bp-label">收缩压</text>
+      </view>
+      <view class="bp-col">
+        <text class="bp-num">{{diastolic}}</text>
+        <text class="bp-label">舒张压</text>
+      </view>
+    </view>
+    <view class="chart-empty" wx:else>
+      <text>暂无血压记录，点击「记录」添加</text>
+    </view>
+  </view>
+
+  <!-- 血糖记录 -->
+  <view class="card" bindtap="goToGlucose">
+    <view class="card-head">
+      <view class="card-head-left">
+        <view class="card-icon glucose-icon">
+          <text>🩸</text>
+        </view>
+        <view class="card-titles">
+          <text class="card-title">血糖记录</text>
+          <text class="card-sub">最近：{{glucoseLastTime}}</text>
+        </view>
+      </view>
+      <view class="card-head-right" wx:if="{{glucoseHasData}}">
+        <view class="badge {{glucoseLevelClass}}">{{glucoseLevelText}}</view>
+        <text class="arrow">›</text>
+      </view>
+    </view>
+    <view class="bp-values" wx:if="{{glucoseHasData}}">
+      <view class="bp-col">
+        <text class="bp-num">{{glucoseValue}}</text>
+        <text class="bp-label">{{glucosePeriodText}} (mmol/L)</text>
+      </view>
+    </view>
+    <view class="chart-empty" wx:else>
+      <text>暂无血糖记录，点击「记录」添加</text>
+    </view>
+  </view>
+
+  <!-- 胎动记录 -->
+  <view wx:if="{{fetalUnlocked}}" class="card" bindtap="goToFetal">
+    <view class="card-head">
+      <view class="card-head-left">
+        <view class="card-icon fetal-icon">
+          <text>👶</text>
+        </view>
+        <view class="card-titles">
+          <text class="card-title">胎动记录</text>
+          <text class="card-sub">今日已计数 {{fetalMovement}} 次</text>
+        </view>
+      </view>
+      <view class="fetal-add" catchtap="recordFetalMovement">
+        <text class="add-icon">+</text>
+        <text>记一次</text>
+      </view>
+    </view>
+    <view class="fetal-values">
+      <view class="fetal-col">
+        <text class="fetal-num">{{fetalMovement}} 次</text>
+        <text class="fetal-label">今日累计</text>
+      </view>
+      <text class="arrow">›</text>
+    </view>
+  </view>
+</view>
+
+<!-- 记录面板 -->
+<view class="record-panel {{showPanel ? 'show' : ''}}" catchtouchmove="preventMove">
+  <view class="panel-mask" bindtap="hideRecordPanel"></view>
+  <view class="panel-content">
+    <view class="panel-header">
+      <text class="panel-title">添加记录</text>
+      <text class="panel-close" bindtap="hideRecordPanel">✕</text>
+    </view>
+    <view class="panel-body">
+      <view class="input-group">
+        <text class="input-label">记录日期</text>
+        <picker mode="date" value="{{recordDate}}" end="{{today}}" bindchange="onRecordDateChange">
+          <view class="date-picker {{recordDate ? 'filled' : ''}}">
+            <text class="date-icon">📅</text>
+            <text class="date-text">{{recordDate || '请选择日期'}}</text>
+            <text class="date-arrow">›</text>
+          </view>
+        </picker>
+      </view>
+      <view class="input-group">
+        <text class="input-label">体重 (kg)</text>
+        <input type="digit" placeholder="请输入体重" bindinput="onWeightInput" value="{{inputWeight}}"/>
+      </view>
+      <view class="input-group">
+        <text class="input-label">收缩压 (mmHg)</text>
+        <input type="number" placeholder="请输入收缩压" bindinput="onSystolicInput" value="{{inputSystolic}}"/>
+      </view>
+      <view class="input-group">
+        <text class="input-label">舒张压 (mmHg)</text>
+        <input type="number" placeholder="请输入舒张压" bindinput="onDiastolicInput" value="{{inputDiastolic}}"/>
+      </view>
+      <button class="btn-save" bindtap="saveRecord">保存记录</button>
+    </view>
+  </view>
+</view>

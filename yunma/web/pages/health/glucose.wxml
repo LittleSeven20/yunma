@@ -1,0 +1,106 @@
+<view class="page-container">
+  <!-- 自定义导航栏（固定顶部） -->
+  <view class="nav-bar" style="padding-top: {{statusBarHeight}}px;">
+    <view class="nav-content" style="height: {{navBarHeight}}px;">
+      <view class="nav-back" bindtap="goBack">‹</view>
+      <text class="nav-title">血糖记录</text>
+    </view>
+  </view>
+  <view class="nav-spacer" style="height: {{statusBarHeight + navBarHeight}}px;"></view>
+
+  <!-- 添加入口 -->
+  <view class="add-entry" bindtap="showAddPanel">
+    <text class="add-entry-icon">＋</text>
+    <text class="add-entry-text">记录血糖</text>
+  </view>
+
+  <!-- 月份分组列表 -->
+  <view class="group-list" wx:if="{{!isEmpty}}">
+    <view class="month-group" wx:for="{{groups}}" wx:key="month" wx:for-item="group">
+      <view class="group-header" bindtap="toggleGroup" data-month="{{group.month}}">
+        <view class="group-title-wrap">
+          <text class="group-title">{{group.monthLabel}}</text>
+          <text class="group-count">{{group.count}}条</text>
+        </view>
+        <text class="group-arrow {{group.expanded ? 'up' : ''}}">⌄</text>
+      </view>
+
+      <view class="record-items" wx:if="{{group.expanded}}">
+        <view class="record-row" wx:for="{{group.list}}" wx:key="id" wx:for-item="rec"
+              bindlongpress="deleteRecord" data-id="{{rec.id}}">
+          <view class="record-date">
+            <text class="record-day">{{rec.dayLabel}}</text>
+            <text class="record-period">{{rec.periodText}}</text>
+          </view>
+          <view class="record-value">
+            <text class="g-value">{{rec.value}}</text>
+            <text class="g-unit">mmol/L</text>
+          </view>
+          <view class="record-level level-{{rec.level}}">
+            <text>{{rec.levelText}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 标识范围说明 -->
+  <view class="legend-card" wx:if="{{!isEmpty}}">
+    <text class="legend-title">孕期控糖目标</text>
+    <view class="legend-line"><text class="legend-k">空腹</text><text class="legend-v">3.3 ~ 5.3 mmol/L</text></view>
+    <view class="legend-line"><text class="legend-k">餐后1小时</text><text class="legend-v">≤ 7.8 mmol/L</text></view>
+    <view class="legend-line"><text class="legend-k">餐后2小时</text><text class="legend-v">≤ 6.7 mmol/L</text></view>
+    <text class="legend-note">超出上限标「偏高」，低于 3.3 标「偏低」。以上为孕期参考目标，血糖异常请及时咨询产科或内分泌科医生。</text>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:else>
+    <text class="empty-emoji">🩸</text>
+    <text class="empty-text">还没有血糖记录</text>
+    <text class="empty-hint">点击上方「记录血糖」添加</text>
+  </view>
+</view>
+
+<!-- 添加血糖弹窗 -->
+<view class="add-modal {{showAdd ? 'show' : ''}}" catchtouchmove="preventMove">
+  <view class="modal-mask" bindtap="hideAddPanel"></view>
+  <view class="modal-content">
+    <view class="modal-header">
+      <text class="modal-title">记录血糖</text>
+      <text class="modal-close" bindtap="hideAddPanel">✕</text>
+    </view>
+    <view class="modal-body">
+      <view class="form-group">
+        <text class="form-label">日期</text>
+        <picker mode="date" value="{{addDate}}" end="{{today}}" bindchange="onAddDateChange">
+          <view class="date-picker {{addDate ? 'filled' : ''}}">
+            <text class="date-icon">📅</text>
+            <text class="date-text">{{addDate || '请选择日期'}}</text>
+            <text class="date-arrow">›</text>
+          </view>
+        </picker>
+      </view>
+      <view class="form-group">
+        <text class="form-label">餐次</text>
+        <view class="period-options">
+          <view class="period-item {{addMeal === item.key ? 'active' : ''}}"
+                wx:for="{{meals}}" wx:key="key"
+                bindtap="selectAddMeal" data-meal="{{item.key}}">{{item.label}}</view>
+        </view>
+      </view>
+      <view class="form-group">
+        <text class="form-label">时点</text>
+        <view class="period-options">
+          <view class="period-item {{addPeriod === item.key ? 'active' : ''}}"
+                wx:for="{{periods}}" wx:key="key"
+                bindtap="selectAddPeriod" data-period="{{item.key}}">{{item.label}}</view>
+        </view>
+      </view>
+      <view class="form-group">
+        <text class="form-label">血糖值 (mmol/L)</text>
+        <input type="digit" placeholder="如 5.2" value="{{addValue}}" bindinput="onAddValueInput"/>
+      </view>
+      <button class="btn-save" bindtap="saveAdd">保存</button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,204 @@
+<view class="page-container">
+  <!-- 状态栏 + 导航栏占位 -->
+  <view class="nav-placeholder" style="height: {{statusBarHeight + navBarHeight}}px;"></view>
+
+  <!-- 标题栏 -->
+  <view class="page-header">
+    <text class="page-title">孕期工具</text>
+  </view>
+
+  <!-- 工具宫格 -->
+  <view class="tool-grid">
+    <view class="tool-item" wx:for="{{tools}}" wx:key="key" bindtap="onToolTap" data-key="{{item.key}}">
+      <view class="tool-icon">{{item.icon}}</view>
+      <text class="tool-name">{{item.name}}</text>
+      <text class="tool-desc">{{item.desc}}</text>
+    </view>
+  </view>
+
+  <view class="tip-line">
+    <text>小工具仅供日常参考，具体以产科医生意见为准</text>
+  </view>
+</view>
+
+<!-- 预产期计算器 -->
+<view class="modal {{showDue ? 'show' : ''}}" catchtouchmove="preventMove">
+  <view class="modal-mask" bindtap="closeDue"></view>
+  <view class="modal-content">
+    <view class="modal-header">
+      <text class="modal-title">预产期计算</text>
+      <text class="modal-close" bindtap="closeDue">✕</text>
+    </view>
+    <view class="modal-body">
+      <view class="form-group">
+        <text class="form-label">末次月经第一天</text>
+        <picker mode="date" value="{{lmpDate}}" end="{{today}}" bindchange="onLmpChange">
+          <view class="date-picker {{lmpDate ? 'filled' : ''}}">
+            <text class="date-icon">📅</text>
+            <text class="date-text">{{lmpDate || '请选择日期'}}</text>
+            <text class="date-arrow">›</text>
+          </view>
+        </picker>
+      </view>
+      <button class="btn-primary" bindtap="calcDue">计算</button>
+
+      <view class="result-card" wx:if="{{dueResult}}">
+        <view class="result-row">
+          <text class="result-k">预计预产期</text>
+          <text class="result-v">{{dueResult.dueDate}}</text>
+        </view>
+        <view class="result-row">
+          <text class="result-k">当前孕周</text>
+          <text class="result-v">{{dueResult.week}} 周{{dueResult.day > 0 ? '+' + dueResult.day + '天' : ''}}</text>
+        </view>
+        <text class="result-note">按 280 天推算，仅供参考</text>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 孕期增重参考 -->
+<view class="modal {{showBmi ? 'show' : ''}}" catchtouchmove="preventMove">
+  <view class="modal-mask" bindtap="closeBmi"></view>
+  <view class="modal-content">
+    <view class="modal-header">
+      <text class="modal-title">孕期增重参考</text>
+      <text class="modal-close" bindtap="closeBmi">✕</text>
+    </view>
+    <view class="modal-body">
+      <view class="form-group">
+        <text class="form-label">身高 (cm)</text>
+        <input type="digit" placeholder="如 162" value="{{heightVal}}" bindinput="onHeightInput"/>
+      </view>
+      <view class="form-group">
+        <text class="form-label">孕前体重 (kg)</text>
+        <input type="digit" placeholder="如 55" value="{{weightVal}}" bindinput="onWeightInput"/>
+      </view>
+      <button class="btn-primary" bindtap="calcBmi">计算</button>
+
+      <view class="result-card" wx:if="{{bmiResult}}">
+        <view class="result-row">
+          <text class="result-k">孕前 BMI</text>
+          <text class="result-v">{{bmiResult.bmi}}（{{bmiResult.category}}）</text>
+        </view>
+        <view class="result-row">
+          <text class="result-k">建议增重</text>
+          <text class="result-v">{{bmiResult.range}}</text>
+        </view>
+        <text class="result-note">单胎妊娠整个孕期参考范围（IOM）</text>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 体重达标查询 -->
+<view class="modal {{showWeight ? 'show' : ''}}" catchtouchmove="preventMove">
+  <view class="modal-mask" bindtap="closeWeight"></view>
+  <view class="modal-content">
+    <view class="modal-header">
+      <text class="modal-title">体重达标查询</text>
+      <text class="modal-close" bindtap="closeWeight">✕</text>
+    </view>
+    <view class="modal-body">
+      <view class="form-group">
+        <text class="form-label">当前孕周</text>
+        <input type="number" placeholder="如 24" value="{{wkWeek}}" bindinput="onWkWeekInput"/>
+      </view>
+      <view class="form-group">
+        <text class="form-label">身高 (cm)</text>
+        <input type="digit" placeholder="如 162" value="{{wkHeight}}" bindinput="onWkHeightInput"/>
+      </view>
+      <view class="form-group">
+        <text class="form-label">孕前体重 (kg)</text>
+        <input type="digit" placeholder="如 55" value="{{wkPreWeight}}" bindinput="onWkPreWeightInput"/>
+      </view>
+      <button class="btn-primary" bindtap="calcWeightCheck">计算</button>
+
+      <view class="result-card" wx:if="{{weightCheckResult}}">
+        <view class="result-row">
+          <text class="result-k">当前建议体重</text>
+          <text class="result-v">{{weightCheckResult.range}}</text>
+        </view>
+        <view class="result-row">
+          <text class="result-k">较孕前增重</text>
+          <text class="result-v">{{weightCheckResult.gain}}</text>
+        </view>
+        <text class="result-note">按孕前BMI推算的合理区间，仅供参考</text>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 产假计算器 -->
+<view class="modal {{showMaternity ? 'show' : ''}}" catchtouchmove="preventMove">
+  <view class="modal-mask" bindtap="closeMaternity"></view>
+  <view class="modal-content">
+    <view class="modal-header">
+      <text class="modal-title">产假计算</text>
+      <text class="modal-close" bindtap="closeMaternity">✕</text>
+    </view>
+    <view class="modal-body">
+      <view class="form-group">
+        <text class="form-label">休假开始日</text>
+        <picker mode="date" value="{{matStartDate}}" bindchange="onMatStartChange">
+          <view class="date-picker {{matStartDate ? 'filled' : ''}}">
+            <text class="date-icon">📅</text>
+            <text class="date-text">{{matStartDate || '请选择日期'}}</text>
+            <text class="date-arrow">›</text>
+          </view>
+        </picker>
+      </view>
+      <view class="form-group">
+        <text class="form-label">地方奖励假天数</text>
+        <input type="number" placeholder="各地不同，如60" value="{{matExtraDays}}" bindinput="onMatExtraInput"/>
+      </view>
+      <button class="btn-primary" bindtap="calcMaternity">计算</button>
+
+      <view class="result-card" wx:if="{{matResult}}">
+        <view class="result-row">
+          <text class="result-k">产假总天数</text>
+          <text class="result-v">{{matResult.totalDays}} 天</text>
+        </view>
+        <view class="result-row">
+          <text class="result-k">预计复工日</text>
+          <text class="result-v">{{matResult.endDate}}</text>
+        </view>
+        <text class="result-note">国家基础98天 + 奖励假{{matResult.extra}}天。各地政策不同，以当地规定为准</text>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 生育津贴计算器 -->
+<view class="modal {{showAllowance ? 'show' : ''}}" catchtouchmove="preventMove">
+  <view class="modal-mask" bindtap="closeAllowance"></view>
+  <view class="modal-content">
+    <view class="modal-header">
+      <text class="modal-title">生育津贴估算</text>
+      <text class="modal-close" bindtap="closeAllowance">✕</text>
+    </view>
+    <view class="modal-body">
+      <view class="form-group">
+        <text class="form-label">单位上年度月平均工资 (元)</text>
+        <input type="digit" placeholder="如 10000" value="{{salaryVal}}" bindinput="onSalaryInput"/>
+      </view>
+      <view class="form-group">
+        <text class="form-label">产假天数</text>
+        <input type="number" placeholder="如 158" value="{{allowanceDays}}" bindinput="onAllowanceDaysInput"/>
+      </view>
+      <button class="btn-primary" bindtap="calcAllowance">计算</button>
+
+      <view class="result-card" wx:if="{{allowanceResult}}">
+        <view class="result-row">
+          <text class="result-k">预计生育津贴</text>
+          <text class="result-v">{{allowanceResult.amount}} 元</text>
+        </view>
+        <view class="result-row">
+          <text class="result-k">日津贴</text>
+          <text class="result-v">{{allowanceResult.daily}} 元/天</text>
+        </view>
+        <text class="result-note">公式：月平均工资÷30×产假天数。实际以社保发放为准</text>
+      </view>
+    </view>
+  </view>
+</view>

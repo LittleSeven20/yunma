@@ -1,0 +1,387 @@
+/* ============================================
+   健康记录页 - 遵循《设计规范.md》
+   ============================================ */
+
+.page-container {
+  min-height: 100vh;
+  background-color: #FFF7ED;
+  padding: 20rpx 0 calc(240rpx + env(safe-area-inset-bottom));
+}
+
+/* ---------- 标题栏 ---------- */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 32rpx;
+}
+
+.page-title {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #9A3412;
+}
+
+.add-btn {
+  display: flex;
+  align-items: center;
+  background: linear-gradient(135deg, #FB923C, #F97316);
+  color: #FFFFFF;
+  font-size: 28rpx;
+  padding: 16rpx 32rpx;
+  border-radius: 40rpx;
+  box-shadow: 0 4rpx 12rpx rgba(249, 115, 22, 0.3);
+}
+
+.add-icon {
+  font-size: 32rpx;
+  margin-right: 6rpx;
+}
+
+/* ---------- 卡片通用 ---------- */
+.card {
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  margin: 20rpx 32rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+}
+
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.card-head-left {
+  display: flex;
+  align-items: center;
+}
+
+.card-icon {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20rpx;
+  font-size: 32rpx;
+}
+
+.weight-icon {
+  background: #FED7AA;
+  color: #F97316;
+}
+
+.bp-icon {
+  background: #FEF3C7;
+}
+
+.fetal-icon {
+  background: #FFE4E6;
+}
+
+.glucose-icon {
+  background: #FCE7F3;
+}
+
+.card-titles {
+  display: flex;
+  flex-direction: column;
+}
+
+.card-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #44403C;
+}
+
+.card-sub {
+  font-size: 24rpx;
+  color: #A8A29E;
+  margin-top: 6rpx;
+}
+
+.card-head-right {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.badge {
+  background-color: #FED7AA;
+  color: #F97316;
+  font-size: 22rpx;
+  padding: 8rpx 18rpx;
+  border-radius: 16rpx;
+}
+
+.badge-success {
+  background-color: #ECFDF5;
+  color: #10B981;
+}
+
+.badge-warn {
+  background-color: #FEF2F2;
+  color: #EF4444;
+}
+
+.arrow {
+  font-size: 40rpx;
+  color: #D6D3D1;
+  line-height: 1;
+}
+
+/* ---------- 体重迷你折线图 ---------- */
+.weight-chart {
+  margin-top: 24rpx;
+}
+
+.weight-chart-img {
+  width: 100%;
+}
+
+.chart-empty {
+  margin-top: 24rpx;
+  padding: 48rpx 0;
+  text-align: center;
+  font-size: 24rpx;
+  color: #A8A29E;
+}
+
+/* ---------- 血压数值 ---------- */
+.bp-values {
+  display: flex;
+  gap: 80rpx;
+  margin-top: 28rpx;
+}
+
+.bp-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.bp-num {
+  font-size: 56rpx;
+  font-weight: 700;
+  color: #F97316;
+  line-height: 1;
+}
+
+.bp-label {
+  font-size: 24rpx;
+  color: #A8A29E;
+  margin-top: 12rpx;
+}
+
+/* ---------- 胎动 ---------- */
+.fetal-add {
+  display: flex;
+  align-items: center;
+  background: linear-gradient(135deg, #FB923C, #F97316);
+  color: #FFFFFF;
+  font-size: 26rpx;
+  padding: 14rpx 28rpx;
+  border-radius: 36rpx;
+}
+
+.fetal-values {
+  display: flex;
+  align-items: center;
+  gap: 80rpx;
+  margin-top: 28rpx;
+}
+
+.fetal-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.fetal-num {
+  font-size: 44rpx;
+  font-weight: 700;
+  color: #F97316;
+  line-height: 1;
+}
+
+.fetal-label {
+  font-size: 24rpx;
+  color: #A8A29E;
+  margin-top: 12rpx;
+}
+
+.fetal-values .arrow {
+  margin-left: auto;
+}
+
+/* ---------- 记录面板 ---------- */
+.record-panel {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+  visibility: hidden;
+}
+
+.record-panel.show {
+  visibility: visible;
+}
+
+.panel-mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.record-panel.show .panel-mask {
+  opacity: 1;
+}
+
+.panel-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #FFFFFF;
+  border-radius: 32rpx 32rpx 0 0;
+  padding: 40rpx;
+  transform: translateY(100%);
+  transition: transform 0.3s;
+}
+
+.record-panel.show .panel-content {
+  transform: translateY(0);
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40rpx;
+}
+
+.panel-title {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #44403C;
+}
+
+.panel-close {
+  font-size: 36rpx;
+  color: #A8A29E;
+  padding: 10rpx;
+}
+
+.input-group {
+  margin-bottom: 32rpx;
+}
+
+.input-label {
+  display: block;
+  font-size: 26rpx;
+  color: #44403C;
+  margin-bottom: 12rpx;
+}
+
+.input-group input {
+  border: 1rpx solid #E7E5E4;
+  border-radius: 16rpx;
+  padding: 20rpx 24rpx;
+  font-size: 28rpx;
+  background: #FFF7ED;
+}
+
+/* 血糖输入行：时点选择 + 数值 */
+.glucose-row {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.glucose-period {
+  display: flex;
+  gap: 8rpx;
+  flex-shrink: 0;
+}
+
+.period-item {
+  padding: 18rpx 20rpx;
+  border-radius: 12rpx;
+  background: #FFF7ED;
+  font-size: 24rpx;
+  color: #A8A29E;
+  border: 1rpx solid #E7E5E4;
+}
+
+.period-item.active {
+  background: #FED7AA;
+  color: #F97316;
+  border-color: #F97316;
+}
+
+.glucose-input {
+  flex: 1;
+  border: 1rpx solid #E7E5E4;
+  border-radius: 16rpx;
+  padding: 20rpx 24rpx;
+  font-size: 28rpx;
+  background: #FFF7ED;
+}
+
+.btn-save {
+  width: 100%;
+  background: linear-gradient(135deg, #FB923C, #F97316);
+  color: #FFFFFF;
+  border-radius: 40rpx;
+  padding: 24rpx;
+  font-size: 30rpx;
+  margin-top: 20rpx;
+  border: none;
+}
+
+.btn-save::after {
+  border: none;
+}
+
+/* ---------- 记录面板日期选择器 ---------- */
+.date-picker {
+  display: flex;
+  align-items: center;
+  background: #FFF7ED;
+  border: 1rpx solid #E7E5E4;
+  border-radius: 16rpx;
+  padding: 20rpx 24rpx;
+}
+
+.date-picker.filled {
+  border-color: #F97316;
+}
+
+.date-icon {
+  font-size: 32rpx;
+  margin-right: 14rpx;
+}
+
+.date-text {
+  flex: 1;
+  font-size: 28rpx;
+  color: #A8A29E;
+}
+
+.date-picker.filled .date-text {
+  color: #44403C;
+  font-weight: 500;
+}
+
+.date-arrow {
+  font-size: 36rpx;
+  color: #D6D3D1;
+}

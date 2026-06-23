@@ -1,0 +1,58 @@
+<view class="page-container">
+  <!-- 状态栏占位 -->
+  <view class="nav-placeholder" style="height: {{statusBarHeight + navBarHeight}}px;"></view>
+
+  <!-- 顶部欢迎 -->
+  <view class="welcome">
+    <view class="welcome-emoji">🤰</view>
+    <text class="welcome-title">欢迎使用孕妈助手</text>
+    <text class="welcome-sub">告诉我们你的孕期信息，开启专属呵护</text>
+  </view>
+
+  <!-- 录入方式切换 -->
+  <view class="mode-switch">
+    <view class="mode-item {{mode === 'lmp' ? 'active' : ''}}" bindtap="switchMode" data-mode="lmp">
+      按末次月经
+    </view>
+    <view class="mode-item {{mode === 'due' ? 'active' : ''}}" bindtap="switchMode" data-mode="due">
+      按预产期
+    </view>
+  </view>
+
+  <!-- 录入卡片 -->
+  <view class="input-card">
+    <block wx:if="{{mode === 'lmp'}}">
+      <text class="input-label">末次月经第一天</text>
+      <text class="input-hint">系统将按 280 天为你推算预产期</text>
+    </block>
+    <block wx:else>
+      <text class="input-label">预产期</text>
+      <text class="input-hint">通常由产检 B 超确定，可在个人中心修改</text>
+    </block>
+
+    <picker mode="date" value="{{selectedDate}}" start="{{startDate}}" end="{{endDate}}" bindchange="onDateChange">
+      <view class="date-picker {{selectedDate ? 'filled' : ''}}">
+        <text class="date-icon">📅</text>
+        <text class="date-text">{{selectedDate || '请选择日期'}}</text>
+        <text class="date-arrow">›</text>
+      </view>
+    </picker>
+
+    <!-- 预览结果 -->
+    <view class="preview" wx:if="{{previewDue}}">
+      <view class="preview-row">
+        <text class="preview-key">预产期</text>
+        <text class="preview-value">{{previewDue}}</text>
+      </view>
+      <view class="preview-row">
+        <text class="preview-key">当前孕周</text>
+        <text class="preview-value">第 {{previewWeek}} 周{{previewDay > 0 ? ' +' + previewDay + '天' : ''}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 确认按钮 -->
+  <view class="footer">
+    <button class="btn-confirm {{selectedDate ? '' : 'disabled'}}" bindtap="confirm">开始使用</button>
+  </view>
+</view>

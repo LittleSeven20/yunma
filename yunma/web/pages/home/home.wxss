@@ -1,0 +1,367 @@
+/* ============================================
+   首页样式 - 遵循《设计规范.md》
+   ============================================ */
+
+.page-container {
+  min-height: 100vh;
+  background-color: #FFF7ED;
+  padding-bottom: calc(240rpx + env(safe-area-inset-bottom));
+}
+
+/* ---------- 顶部问候 ---------- */
+.nav-placeholder {
+  width: 100%;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 32rpx;
+}
+
+.greeting {
+  display: flex;
+  align-items: center;
+}
+
+.avatar {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 50%;
+  background: #FED7AA;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20rpx;
+}
+
+.avatar-emoji {
+  font-size: 44rpx;
+}
+
+.greeting-text {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #9A3412;
+  display: block;
+}
+
+.greeting-sub {
+  font-size: 24rpx;
+  color: #A8A29E;
+  margin-top: 6rpx;
+  display: block;
+}
+
+/* ---------- 孕周卡片 ---------- */
+.week-card {
+  margin: 20rpx 32rpx;
+  background: linear-gradient(135deg, #FB923C 0%, #F97316 100%);
+  border-radius: 24rpx;
+  padding: 40rpx;
+  color: #FFFFFF;
+  box-shadow: 0 8rpx 24rpx rgba(249, 115, 22, 0.25);
+}
+
+.week-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.week-label {
+  font-size: 24rpx;
+  opacity: 0.85;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.week-number {
+  display: flex;
+  align-items: baseline;
+}
+
+.week-prefix {
+  font-size: 36rpx;
+  font-weight: 600;
+}
+
+.week-value {
+  font-size: 80rpx;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.week-suffix {
+  font-size: 36rpx;
+  font-weight: 600;
+}
+
+.week-day {
+  font-size: 28rpx;
+  font-weight: 600;
+  margin-left: 12rpx;
+  opacity: 0.9;
+}
+
+.week-right {
+  text-align: right;
+  padding-top: 8rpx;
+}
+
+.due-label {
+  font-size: 24rpx;
+  opacity: 0.85;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.due-date {
+  font-size: 32rpx;
+  font-weight: 600;
+  display: block;
+}
+
+.week-progress-info {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 28rpx;
+  margin-bottom: 12rpx;
+}
+
+.progress-passed,
+.progress-remaining {
+  font-size: 24rpx;
+  opacity: 0.9;
+}
+
+.progress-bar {
+  height: 12rpx;
+  background: rgba(255, 255, 255, 0.35);
+  border-radius: 6rpx;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #FFFFFF;
+  border-radius: 6rpx;
+}
+
+/* ---------- 快捷记录 ---------- */
+.quick-record {
+  display: flex;
+  gap: 20rpx;
+  padding: 0 32rpx;
+  margin-top: 20rpx;
+}
+
+.record-item {
+  flex: 1;
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+}
+
+.record-head {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.record-icon {
+  font-size: 32rpx;
+  margin-right: 10rpx;
+}
+
+.record-label {
+  font-size: 26rpx;
+  color: #44403C;
+}
+
+.record-value {
+  display: flex;
+  align-items: baseline;
+}
+
+.record-num {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #F97316;
+}
+
+.record-change {
+  font-size: 24rpx;
+  color: #F97316;
+  margin-left: 8rpx;
+}
+
+/* 胎动未解锁状态 */
+.record-item.locked {
+  opacity: 0.7;
+}
+
+.record-lock {
+  font-size: 22rpx;
+  margin-left: auto;
+}
+
+.record-hint {
+  font-size: 26rpx;
+  color: #A8A29E;
+}
+
+/* ---------- 今日提醒 ---------- */
+.reminder-section {
+  margin: 32rpx 32rpx 0;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.section-title-wrap {
+  display: flex;
+  align-items: center;
+}
+
+.section-icon {
+  font-size: 30rpx;
+  margin-right: 10rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #44403C;
+}
+
+.section-more {
+  font-size: 24rpx;
+  color: #F97316;
+}
+
+.reminder-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.reminder-card {
+  display: flex;
+  align-items: center;
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  padding: 28rpx 32rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+}
+
+.reminder-card.done .reminder-text {
+  color: #A8A29E;
+  text-decoration: line-through;
+}
+
+.reminder-dot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  margin-right: 24rpx;
+  flex-shrink: 0;
+}
+
+.reminder-dot.medicine {
+  background-color: #10B981;
+}
+
+.reminder-dot.exercise {
+  background-color: #FDBA74;
+}
+
+.reminder-dot.diet {
+  background-color: #F97316;
+}
+
+.reminder-dot.checkup {
+  background-color: #F97316;
+}
+
+.reminder-dot.custom {
+  background-color: #A8A29E;
+}
+
+.reminder-content {
+  flex: 1;
+}
+
+.reminder-text {
+  font-size: 30rpx;
+  color: #44403C;
+  font-weight: 500;
+  display: block;
+}
+
+.reminder-meta {
+  display: flex;
+  align-items: center;
+  margin-top: 10rpx;
+}
+
+.reminder-clock {
+  font-size: 22rpx;
+  margin-right: 8rpx;
+}
+
+.reminder-time {
+  font-size: 24rpx;
+  color: #A8A29E;
+}
+
+.reminder-check {
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 50%;
+  border: 2rpx solid #E7E5E4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.reminder-check.checked {
+  background-color: #10B981;
+  border-color: #10B981;
+}
+
+.check-icon {
+  font-size: 26rpx;
+  color: #FFFFFF;
+}
+
+/* ---------- 今日提醒空状态 ---------- */
+.reminder-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48rpx 0;
+}
+
+.empty-emoji {
+  font-size: 56rpx;
+  margin-bottom: 12rpx;
+}
+
+.empty-text {
+  font-size: 26rpx;
+  color: #A8A29E;
+  margin-bottom: 16rpx;
+}
+
+.empty-link {
+  font-size: 24rpx;
+  color: #F97316;
+}

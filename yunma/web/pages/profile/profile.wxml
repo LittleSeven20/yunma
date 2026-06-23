@@ -1,0 +1,61 @@
+<view class="page-container">
+  <!-- 状态栏 + 导航栏占位，让内容避开微信胶囊按钮（与首页一致） -->
+  <view class="nav-placeholder" style="height: {{statusBarHeight + navBarHeight}}px;"></view>
+
+  <!-- 用户头部 -->
+  <view class="profile-header">
+    <view class="avatar-section">
+      <image wx:if="{{userInfo.avatar}}" src="{{userInfo.avatar}}" class="avatar" mode="aspectFill"/>
+      <view wx:else class="avatar avatar-default"><text class="avatar-emoji">🤰</text></view>
+      <view class="user-info">
+        <text class="user-week">孕 {{gestationalWeek}} 周{{gestationalDay > 0 ? '+' + gestationalDay + '天' : ''}}</text>
+        <text class="user-due">预产期：{{dueDate}}</text>
+      </view>
+    </view>
+    <view class="edit-btn" bindtap="showEditDue">
+      <text>编辑</text>
+    </view>
+  </view>
+
+  <view class="menu-section">
+    <view class="menu-item" bindtap="goShop">
+      <view class="menu-icon">🛒</view>
+      <text class="menu-text">省钱神器</text>
+      <text class="menu-value">点击打开</text>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+</view>
+
+<!-- 编辑预产期弹窗 -->
+<view class="edit-modal {{showEdit ? 'show' : ''}}" catchtouchmove="preventMove">
+  <view class="modal-mask" bindtap="hideEditDue"></view>
+  <view class="modal-content">
+    <view class="modal-header">
+      <text class="modal-title">修改预产期</text>
+      <text class="modal-close" bindtap="hideEditDue">✕</text>
+    </view>
+    <view class="modal-body">
+      <!-- 录入方式 -->
+      <view class="mode-switch">
+        <view class="mode-item {{editMode === 'due' ? 'active' : ''}}" bindtap="switchEditMode" data-mode="due">按预产期</view>
+        <view class="mode-item {{editMode === 'lmp' ? 'active' : ''}}" bindtap="switchEditMode" data-mode="lmp">按末次月经</view>
+      </view>
+
+      <text class="field-label">{{editMode === 'due' ? '预产期' : '末次月经第一天'}}</text>
+      <picker mode="date" value="{{editDate}}" bindchange="onEditDateChange">
+        <view class="date-picker {{editDate ? 'filled' : ''}}">
+          <text class="date-icon">📅</text>
+          <text class="date-text">{{editDate || '请选择日期'}}</text>
+          <text class="date-arrow">›</text>
+        </view>
+      </picker>
+
+      <view class="edit-tip">
+        <text>修改后会按新日期重新生成产检计划，已标记完成的产检会保留。</text>
+      </view>
+
+      <button class="btn-save {{editDate ? '' : 'disabled'}}" bindtap="saveEditDue">保存</button>
+    </view>
+  </view>
+</view>

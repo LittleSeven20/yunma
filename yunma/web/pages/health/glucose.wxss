@@ -1,0 +1,418 @@
+/* ============================================
+   血糖记录页 - 遵循《设计规范.md》
+   ============================================ */
+
+.page-container {
+  min-height: 100vh;
+  background-color: #FFF7ED;
+  padding-bottom: 40rpx;
+}
+
+/* ---------- 导航栏 ---------- */
+.nav-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  width: 100%;
+  background-color: #FFF7ED;
+}
+
+.nav-spacer {
+  width: 100%;
+}
+
+.nav-content {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.nav-back {
+  position: absolute;
+  left: 24rpx;
+  font-size: 56rpx;
+  color: #9A3412;
+  line-height: 1;
+  width: 60rpx;
+  text-align: center;
+}
+
+.nav-title {
+  flex: 1;
+  text-align: center;
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #9A3412;
+}
+
+/* ---------- 添加入口 ---------- */
+.add-entry {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 12rpx 32rpx 8rpx;
+  background: linear-gradient(135deg, #FB923C, #F97316);
+  border-radius: 20rpx;
+  padding: 26rpx;
+  box-shadow: 0 8rpx 24rpx rgba(249, 115, 22, 0.25);
+}
+
+.add-entry-icon {
+  font-size: 34rpx;
+  color: #FFFFFF;
+  margin-right: 8rpx;
+}
+
+.add-entry-text {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: #FFFFFF;
+}
+
+/* ---------- 分组列表 ---------- */
+.group-list {
+  padding: 12rpx 32rpx;
+}
+
+.month-group {
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  margin-bottom: 20rpx;
+  overflow: hidden;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+}
+
+.group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28rpx 32rpx;
+}
+
+.group-title-wrap {
+  display: flex;
+  align-items: baseline;
+}
+
+.group-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #44403C;
+}
+
+.group-count {
+  font-size: 24rpx;
+  color: #A8A29E;
+  margin-left: 16rpx;
+}
+
+.group-arrow {
+  font-size: 40rpx;
+  color: #A8A29E;
+  line-height: 1;
+  transition: transform 0.25s ease;
+}
+
+.group-arrow.up {
+  transform: rotate(180deg);
+}
+
+/* ---------- 记录项 ---------- */
+.record-items {
+  border-top: 1rpx solid #F5F5F4;
+}
+
+.record-row {
+  display: flex;
+  align-items: center;
+  padding: 26rpx 32rpx;
+  border-bottom: 1rpx solid #F5F5F4;
+}
+
+.record-row:last-child {
+  border-bottom: none;
+}
+
+.record-date {
+  width: 200rpx;
+  display: flex;
+  flex-direction: column;
+}
+
+.record-day {
+  font-size: 26rpx;
+  color: #78716C;
+}
+
+.record-period {
+  font-size: 22rpx;
+  color: #A8A29E;
+  margin-top: 4rpx;
+}
+
+.record-value {
+  flex: 1;
+  display: flex;
+  align-items: baseline;
+}
+
+.g-value {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #F97316;
+}
+
+.g-unit {
+  font-size: 22rpx;
+  color: #A8A29E;
+  margin-left: 10rpx;
+}
+
+/* ---------- 等级标签 ---------- */
+.record-level {
+  font-size: 22rpx;
+  padding: 6rpx 16rpx;
+  border-radius: 12rpx;
+}
+
+.level-normal {
+  background: #ECFDF5;
+  color: #10B981;
+}
+
+.level-high {
+  background: #FEF2F2;
+  color: #EF4444;
+}
+
+.level-low {
+  background: #FEF3C7;
+  color: #D97706;
+}
+
+/* ---------- 标识说明 ---------- */
+.legend-card {
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  margin: 12rpx 32rpx 0;
+  padding: 32rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+}
+
+.legend-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #44403C;
+  display: block;
+  margin-bottom: 24rpx;
+}
+
+.legend-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14rpx 0;
+  border-bottom: 1rpx solid #F5F5F4;
+}
+
+.legend-k {
+  font-size: 26rpx;
+  color: #78716C;
+}
+
+.legend-v {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #F97316;
+}
+
+.legend-note {
+  display: block;
+  font-size: 22rpx;
+  color: #A8A29E;
+  line-height: 1.6;
+  margin-top: 16rpx;
+}
+
+/* ---------- 空状态 ---------- */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 160rpx 0;
+}
+
+.empty-emoji {
+  font-size: 72rpx;
+  margin-bottom: 20rpx;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #78716C;
+  margin-bottom: 10rpx;
+}
+
+.empty-hint {
+  font-size: 24rpx;
+  color: #A8A29E;
+}
+
+/* ---------- 添加血糖弹窗 ---------- */
+.add-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+  visibility: hidden;
+}
+
+.add-modal.show {
+  visibility: visible;
+}
+
+.add-modal .modal-mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.add-modal.show .modal-mask {
+  opacity: 1;
+}
+
+.add-modal .modal-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #FFFFFF;
+  border-radius: 32rpx 32rpx 0 0;
+  padding: 40rpx;
+  padding-bottom: calc(40rpx + env(safe-area-inset-bottom));
+  transform: translateY(100%);
+  transition: transform 0.3s;
+}
+
+.add-modal.show .modal-content {
+  transform: translateY(0);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32rpx;
+}
+
+.modal-title {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #44403C;
+}
+
+.modal-close {
+  font-size: 36rpx;
+  color: #A8A29E;
+  padding: 10rpx;
+}
+
+.form-group {
+  margin-bottom: 28rpx;
+}
+
+.form-label {
+  display: block;
+  font-size: 26rpx;
+  color: #44403C;
+  margin-bottom: 14rpx;
+}
+
+.date-picker {
+  display: flex;
+  align-items: center;
+  background: #FFF7ED;
+  border: 1rpx solid #E7E5E4;
+  border-radius: 16rpx;
+  padding: 20rpx 24rpx;
+}
+
+.date-picker.filled {
+  border-color: #F97316;
+}
+
+.date-icon {
+  font-size: 32rpx;
+  margin-right: 14rpx;
+}
+
+.date-text {
+  flex: 1;
+  font-size: 28rpx;
+  color: #A8A29E;
+}
+
+.date-picker.filled .date-text {
+  color: #44403C;
+  font-weight: 500;
+}
+
+.date-arrow {
+  font-size: 36rpx;
+  color: #D6D3D1;
+}
+
+.period-options {
+  display: flex;
+  gap: 16rpx;
+}
+
+.period-item {
+  flex: 1;
+  text-align: center;
+  padding: 18rpx 0;
+  border-radius: 12rpx;
+  background: #FFF7ED;
+  font-size: 26rpx;
+  color: #A8A29E;
+  border: 1rpx solid #E7E5E4;
+}
+
+.period-item.active {
+  background: #FED7AA;
+  color: #F97316;
+  border-color: #F97316;
+}
+
+.form-group input {
+  border: 1rpx solid #E7E5E4;
+  border-radius: 16rpx;
+  padding: 20rpx 24rpx;
+  font-size: 28rpx;
+  background: #FFF7ED;
+}
+
+.btn-save {
+  width: 100%;
+  background: linear-gradient(135deg, #FB923C, #F97316);
+  color: #FFFFFF;
+  border-radius: 44rpx;
+  padding: 24rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+  border: none;
+  margin-top: 12rpx;
+}
+
+.btn-save::after {
+  border: none;
+}

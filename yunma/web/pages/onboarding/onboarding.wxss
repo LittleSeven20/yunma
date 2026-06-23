@@ -1,0 +1,187 @@
+/* ============================================
+   新用户引导页 - 遵循《设计规范.md》
+   ============================================ */
+
+.page-container {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #FFEDD5 0%, #FFF7ED 40%);
+  padding: 0 32rpx;
+  box-sizing: border-box;
+}
+
+.nav-placeholder {
+  width: 100%;
+}
+
+/* ---------- 顶部欢迎 ---------- */
+.welcome {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60rpx 0 48rpx;
+}
+
+.welcome-emoji {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 50%;
+  background: #FED7AA;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 72rpx;
+  margin-bottom: 32rpx;
+  box-shadow: 0 8rpx 24rpx rgba(249, 115, 22, 0.2);
+}
+
+.welcome-title {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #9A3412;
+}
+
+.welcome-sub {
+  font-size: 26rpx;
+  color: #A8A29E;
+  margin-top: 16rpx;
+  text-align: center;
+}
+
+/* ---------- 录入方式切换 ---------- */
+.mode-switch {
+  display: flex;
+  background: #FFFFFF;
+  border-radius: 40rpx;
+  padding: 8rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+}
+
+.mode-item {
+  flex: 1;
+  text-align: center;
+  padding: 24rpx 0;
+  font-size: 28rpx;
+  color: #A8A29E;
+  border-radius: 32rpx;
+  transition: all 0.25s ease;
+}
+
+.mode-item.active {
+  background: linear-gradient(135deg, #FB923C, #F97316);
+  color: #FFFFFF;
+  font-weight: 500;
+}
+
+/* ---------- 录入卡片 ---------- */
+.input-card {
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 40rpx 32rpx;
+  margin-top: 28rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+}
+
+.input-label {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #44403C;
+  display: block;
+}
+
+.input-hint {
+  font-size: 24rpx;
+  color: #A8A29E;
+  margin-top: 10rpx;
+  display: block;
+}
+
+.date-picker {
+  display: flex;
+  align-items: center;
+  background: #FFF7ED;
+  border: 2rpx solid #FED7AA;
+  border-radius: 16rpx;
+  padding: 28rpx 24rpx;
+  margin-top: 28rpx;
+}
+
+.date-picker.filled {
+  border-color: #F97316;
+}
+
+.date-icon {
+  font-size: 36rpx;
+  margin-right: 16rpx;
+}
+
+.date-text {
+  flex: 1;
+  font-size: 30rpx;
+  color: #44403C;
+}
+
+.date-picker .date-text {
+  color: #A8A29E;
+}
+
+.date-picker.filled .date-text {
+  color: #44403C;
+  font-weight: 500;
+}
+
+.date-arrow {
+  font-size: 40rpx;
+  color: #D6D3D1;
+}
+
+/* ---------- 预览结果 ---------- */
+.preview {
+  margin-top: 32rpx;
+  padding-top: 28rpx;
+  border-top: 1rpx solid #F5F5F4;
+}
+
+.preview-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12rpx 0;
+}
+
+.preview-key {
+  font-size: 26rpx;
+  color: #A8A29E;
+}
+
+.preview-value {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #F97316;
+}
+
+/* ---------- 底部按钮 ---------- */
+.footer {
+  margin-top: 60rpx;
+}
+
+.btn-confirm {
+  width: 100%;
+  background: linear-gradient(135deg, #FB923C, #F97316);
+  color: #FFFFFF;
+  border-radius: 44rpx;
+  padding: 26rpx;
+  font-size: 32rpx;
+  font-weight: 500;
+  border: none;
+  box-shadow: 0 8rpx 24rpx rgba(249, 115, 22, 0.3);
+}
+
+.btn-confirm::after {
+  border: none;
+}
+
+.btn-confirm.disabled {
+  background: #E7E5E4;
+  color: #A8A29E;
+  box-shadow: none;
+}

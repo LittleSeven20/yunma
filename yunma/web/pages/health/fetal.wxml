@@ -1,0 +1,121 @@
+<view class="page-container">
+  <!-- 自定义导航栏（固定顶部） -->
+  <view class="nav-bar" style="padding-top: {{statusBarHeight}}px;">
+    <view class="nav-content" style="height: {{navBarHeight}}px;">
+      <view class="nav-back" bindtap="goBack">‹</view>
+      <text class="nav-title">胎动记录</text>
+    </view>
+  </view>
+  <!-- 占位，避免内容被固定导航遮挡 -->
+  <view class="nav-spacer" style="height: {{statusBarHeight + navBarHeight}}px;"></view>
+
+  <!-- 今日概览 -->
+  <view class="today-card">
+    <view class="today-top">
+      <view class="today-left">
+        <text class="today-label">今日胎动</text>
+        <view class="today-count-wrap">
+          <text class="today-count">{{todayCount}}</text>
+          <text class="today-unit">次</text>
+        </view>
+      </view>
+      <view class="count-btn" bindtap="recordOnce">
+        <text class="count-btn-icon">+</text>
+        <text>记一次</text>
+      </view>
+    </view>
+    <view class="today-status status-{{statusLevel}}">
+      <text>{{statusText}}</text>
+    </view>
+  </view>
+
+  <!-- 补录入口 -->
+  <view class="add-entry" bindtap="showAddPanel">
+    <text class="add-entry-icon">📝</text>
+    <text class="add-entry-text">补录历史胎动数据</text>
+    <text class="add-entry-arrow">›</text>
+  </view>
+
+  <!-- 今日时段分布 -->
+  <view class="card">
+    <text class="card-title">今日时段分布</text>
+    <view class="segment-list">
+      <view class="segment-row" wx:for="{{segments}}" wx:key="label">
+        <view class="seg-info">
+          <text class="seg-label">{{item.label}}</text>
+          <text class="seg-range">{{item.hourRange}}</text>
+        </view>
+        <view class="seg-bar-track">
+          <view class="seg-bar-fill" style="width: {{item.count / segMax * 100}}%"></view>
+        </view>
+        <text class="seg-count">{{item.count}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 近 7 天趋势 -->
+  <view class="card">
+    <text class="card-title">近 7 天趋势</text>
+    <view class="trend-chart">
+      <view class="trend-col" wx:for="{{trend}}" wx:key="date">
+        <text class="trend-num">{{item.count}}</text>
+        <view class="trend-bar-track">
+          <view class="trend-bar-fill {{item.count === 0 ? 'empty' : ''}}" style="height: {{item.heightPct}}%"></view>
+        </view>
+        <text class="trend-label">{{item.label}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 历史记录 -->
+  <view class="card" wx:if="{{!isEmpty}}">
+    <text class="card-title">历史记录</text>
+    <view class="history-list">
+      <view class="history-row" wx:for="{{history}}" wx:key="date">
+        <text class="history-date">{{item.label}}</text>
+        <view class="history-bar-track">
+          <view class="history-bar-fill" style="width: {{item.count > 30 ? 100 : item.count / 30 * 100}}%"></view>
+        </view>
+        <text class="history-count">{{item.count}} 次</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 科普说明 -->
+  <view class="tip-card">
+    <text class="tip-title">关于胎动</text>
+    <text class="tip-text">孕晚期建议每天固定时间数胎动。一般每小时不少于 3 次，12 小时累计约 30–40 次为正常。胎动明显减少或异常增多时，请及时就医。</text>
+    <text class="tip-note">注：以上为日常参考，不替代专业产检。</text>
+  </view>
+
+  <view class="bottom-space"></view>
+</view>
+
+<!-- 补录弹窗 -->
+<view class="add-modal {{showAdd ? 'show' : ''}}" catchtouchmove="preventMove">
+  <view class="modal-mask" bindtap="hideAddPanel"></view>
+  <view class="modal-content">
+    <view class="modal-header">
+      <text class="modal-title">补录胎动</text>
+      <text class="modal-close" bindtap="hideAddPanel">✕</text>
+    </view>
+    <view class="modal-body">
+      <view class="form-group">
+        <text class="form-label">日期</text>
+        <picker mode="date" value="{{addDate}}" end="{{today}}" bindchange="onAddDateChange">
+          <view class="date-picker {{addDate ? 'filled' : ''}}">
+            <text class="date-icon">📅</text>
+            <text class="date-text">{{addDate || '请选择日期'}}</text>
+            <text class="date-arrow">›</text>
+          </view>
+        </picker>
+      </view>
+      <view class="form-group">
+        <text class="form-label">胎动次数</text>
+        <input type="number" placeholder="请输入当天胎动总次数" value="{{addCount}}" bindinput="onAddCountInput"/>
+      </view>
+      <text class="form-hint">补录会覆盖该日期已有的胎动记录</text>
+      <button class="btn-save" bindtap="saveAdd">保存</button>
+    </view>
+  </view>
+</view>

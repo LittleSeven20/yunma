@@ -1,0 +1,270 @@
+/* ============================================
+   体重记录页 - 遵循《设计规范.md》
+   ============================================ */
+
+.page-container {
+  min-height: 100vh;
+  background-color: #FFF7ED;
+  padding-bottom: 40rpx;
+}
+
+/* ---------- 导航栏 ---------- */
+.nav-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  width: 100%;
+  background-color: #FFF7ED;
+}
+
+.nav-spacer {
+  width: 100%;
+}
+
+.nav-content {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.nav-back {
+  position: absolute;
+  left: 24rpx;
+  font-size: 56rpx;
+  color: #9A3412;
+  line-height: 1;
+  width: 60rpx;
+  text-align: center;
+}
+
+.nav-title {
+  flex: 1;
+  text-align: center;
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #9A3412;
+}
+
+/* ---------- 概览卡 ---------- */
+.overview-card {
+  display: flex;
+  align-items: center;
+  margin: 12rpx 32rpx 0;
+  background: linear-gradient(135deg, #FB923C, #F97316);
+  border-radius: 24rpx;
+  padding: 36rpx 20rpx;
+  color: #FFFFFF;
+  box-shadow: 0 8rpx 24rpx rgba(249, 115, 22, 0.25);
+}
+
+.ov-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ov-num {
+  font-size: 44rpx;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.ov-label {
+  font-size: 22rpx;
+  opacity: 0.85;
+  margin-top: 12rpx;
+}
+
+.ov-divider {
+  width: 1rpx;
+  height: 60rpx;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* ---------- 折线图卡片 ---------- */
+.chart-card {
+  margin: 20rpx 32rpx 0;
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 28rpx 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+}
+
+.range-tabs {
+  display: flex;
+  background: #FFF7ED;
+  border-radius: 32rpx;
+  padding: 6rpx;
+  margin-bottom: 24rpx;
+}
+
+.range-tab {
+  flex: 1;
+  text-align: center;
+  padding: 14rpx 0;
+  font-size: 26rpx;
+  color: #A8A29E;
+  border-radius: 28rpx;
+  transition: all 0.2s ease;
+}
+
+.range-tab.active {
+  background: linear-gradient(135deg, #FB923C, #F97316);
+  color: #FFFFFF;
+  font-weight: 500;
+}
+
+.chart-box {
+  width: 100%;
+}
+
+.chart-img {
+  width: 100%;
+}
+
+.chart-empty-tip {
+  padding: 80rpx 0;
+  text-align: center;
+  font-size: 26rpx;
+  color: #A8A29E;
+}
+
+/* ---------- 分组表格 ---------- */
+.group-list {
+  padding: 20rpx 32rpx 0;
+}
+
+.month-group {
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  margin-bottom: 20rpx;
+  overflow: hidden;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+}
+
+.group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28rpx 32rpx;
+}
+
+.group-title-wrap {
+  display: flex;
+  align-items: baseline;
+}
+
+.group-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #44403C;
+}
+
+.group-count {
+  font-size: 24rpx;
+  color: #A8A29E;
+  margin-left: 16rpx;
+}
+
+.group-arrow {
+  font-size: 40rpx;
+  color: #A8A29E;
+  line-height: 1;
+  transition: transform 0.25s ease;
+}
+
+.group-arrow.up {
+  transform: rotate(180deg);
+}
+
+/* ---------- 表格 ---------- */
+.table {
+  border-top: 1rpx solid #F5F5F4;
+  padding: 0 32rpx;
+}
+
+.table-head {
+  display: flex;
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid #F5F5F4;
+}
+
+.table-row {
+  display: flex;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #F5F5F4;
+}
+
+.table-row:last-child {
+  border-bottom: none;
+}
+
+.th {
+  font-size: 24rpx;
+  color: #A8A29E;
+}
+
+.td {
+  font-size: 28rpx;
+}
+
+.th-date, .td-date {
+  width: 40%;
+}
+
+.th-val, .td-val {
+  width: 32%;
+}
+
+.th-change, .td-change {
+  width: 28%;
+  text-align: right;
+}
+
+.td-date {
+  color: #78716C;
+}
+
+.td-val {
+  font-weight: 600;
+  color: #44403C;
+}
+
+.td-change.trend-up {
+  color: #F97316;
+}
+
+.td-change.trend-down {
+  color: #10B981;
+}
+
+.td-change.trend-flat {
+  color: #A8A29E;
+}
+
+/* ---------- 空状态 ---------- */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 160rpx 0;
+}
+
+.empty-emoji {
+  font-size: 72rpx;
+  margin-bottom: 20rpx;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #78716C;
+  margin-bottom: 10rpx;
+}
+
+.empty-hint {
+  font-size: 24rpx;
+  color: #A8A29E;
+}

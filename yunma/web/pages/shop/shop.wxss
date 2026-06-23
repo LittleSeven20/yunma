@@ -1,0 +1,66 @@
+.page-container {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #fff7ed 0%, #ffffff 55%);
+}
+
+.nav-bar {
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+.nav-title {
+  font-size: 34rpx;
+  font-weight: 600;
+}
+
+.content {
+  padding: 32rpx 24rpx;
+}
+
+.card {
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 32rpx 28rpx;
+  box-shadow: 0 12rpx 32rpx rgba(249, 115, 22, 0.08);
+}
+
+.title {
+  display: block;
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.desc {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 26rpx;
+  color: #6b7280;
+  line-height: 1.6;
+}
+
+.link-box {
+  margin-top: 24rpx;
+  padding: 22rpx 20rpx;
+  border-radius: 16rpx;
+  background: #fff7ed;
+  border: 1rpx solid #fed7aa;
+  word-break: break-all;
+}
+
+.link-text {
+  font-size: 24rpx;
+  color: #9a3412;
+  line-height: 1.5;
+}
+
+.copy-btn {
+  margin-top: 28rpx;
+  background: #f97316;
+  color: #fff;
+  border-radius: 999rpx;
+  font-size: 30rpx;
+}

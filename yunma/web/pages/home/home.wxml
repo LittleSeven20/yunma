@@ -1,0 +1,111 @@
+<view class="page-container">
+  <!-- 状态栏 + 导航栏占位，让内容避开微信胶囊按钮 -->
+  <view class="nav-placeholder" style="height: {{statusBarHeight + navBarHeight}}px;"></view>
+
+  <!-- 顶部问候 -->
+  <view class="header">
+    <view class="greeting">
+      <view class="avatar">
+        <text class="avatar-emoji">🤰</text>
+      </view>
+      <view class="greeting-text-wrap">
+        <text class="greeting-text">{{greetingText}}</text>
+        <text class="greeting-sub">{{greetingSubText}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 孕周卡片 -->
+  <view class="week-card">
+    <view class="week-card-top">
+      <view class="week-left">
+        <text class="week-label">当前孕周</text>
+        <view class="week-number">
+          <text class="week-prefix">第 </text>
+          <text class="week-value">{{gestationalWeek}}</text>
+          <text class="week-suffix"> 周</text>
+          <text class="week-day" wx:if="{{gestationalDay > 0}}">+{{gestationalDay}}天</text>
+        </view>
+      </view>
+      <view class="week-right">
+        <text class="due-label">预产期</text>
+        <text class="due-date">{{dueDate}}</text>
+      </view>
+    </view>
+    <view class="week-progress-info">
+      <text class="progress-passed">已过 {{passedDays}} 天</text>
+      <text class="progress-remaining">剩余 {{remainingDays}} 天</text>
+    </view>
+    <view class="progress-bar">
+      <view class="progress-fill" style="width: {{progressPercent}}%"></view>
+    </view>
+  </view>
+
+  <!-- 快捷记录 -->
+  <view class="quick-record">
+    <view class="record-item" bindtap="goToWeightRecord">
+      <view class="record-head">
+        <text class="record-icon">⚖️</text>
+        <text class="record-label">体重记录</text>
+      </view>
+      <view class="record-value">
+        <block wx:if="{{weight}}">
+          <text class="record-num">{{weight}} kg</text>
+          <text class="record-change" wx:if="{{weightChange}}">{{weightChange}}</text>
+        </block>
+        <text wx:else class="record-hint">暂无记录</text>
+      </view>
+    </view>
+    <!-- 胎动：孕28周后解锁计数，之前显示提示 -->
+    <view class="record-item {{fetalUnlocked ? '' : 'locked'}}" bindtap="onFetalTap">
+      <view class="record-head">
+        <text class="record-icon">👶</text>
+        <text class="record-label">胎动计数</text>
+        <text wx:if="{{!fetalUnlocked}}" class="record-lock">🔒</text>
+      </view>
+      <view class="record-value">
+        <text wx:if="{{fetalUnlocked}}" class="record-num">今日 {{fetalMovement}} 次</text>
+        <text wx:else class="record-hint">孕28周后开启</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 今日提醒 -->
+  <view class="reminder-section">
+    <view class="section-header">
+      <view class="section-title-wrap">
+        <text class="section-icon">📋</text>
+        <text class="section-title">今日提醒</text>
+      </view>
+      <text class="section-more" bindtap="goToCalendar">查看全部 →</text>
+    </view>
+
+    <view class="reminder-list">
+      <view class="reminder-card {{item.done ? 'done' : ''}}"
+            wx:for="{{reminders}}"
+            wx:key="id"
+            bindtap="toggleReminder"
+            data-id="{{item.id}}">
+        <view class="reminder-dot {{item.type}}"></view>
+        <view class="reminder-content">
+          <text class="reminder-text">{{item.text}}</text>
+          <view class="reminder-meta">
+            <text class="reminder-clock">⏰</text>
+            <text class="reminder-time">{{item.time}} · {{item.statusText}}</text>
+          </view>
+        </view>
+        <view class="reminder-check {{item.done ? 'checked' : ''}}">
+          <text wx:if="{{item.done}}" class="check-icon">✓</text>
+        </view>
+      </view>
+
+      <!-- 空状态 -->
+      <view class="reminder-empty" wx:if="{{reminders.length === 0}}">
+        <text class="empty-emoji">🌸</text>
+        <text class="empty-text">今天没有提醒安排</text>
+        <text class="empty-link" bindtap="goToCalendar">去日历添加 →</text>
+      </view>
+    </view>
+  </view>
+
+</view>

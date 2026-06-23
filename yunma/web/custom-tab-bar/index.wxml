@@ -1,0 +1,21 @@
+<view class="tab-bar-wrapper" wx:if="{{!hidden}}">
+  <view class="tab-bar">
+    <view
+      class="tab-item {{selected === index ? 'active' : ''}}"
+      wx:for="{{list}}"
+      wx:key="key"
+      data-path="{{item.pagePath}}"
+      data-index="{{index}}"
+      bindtap="switchTab"
+    >
+      <view class="tab-icon-box {{selected === index ? 'active' : ''}}">
+        <image
+          class="tab-icon"
+          src="{{selected === index ? item.activeIcon : item.icon}}"
+          mode="aspectFit"
+        />
+      </view>
+      <text class="tab-text {{selected === index ? 'active' : ''}}">{{item.text}}</text>
+    </view>
+  </view>
+</view>

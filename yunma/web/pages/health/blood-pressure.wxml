@@ -1,0 +1,70 @@
+<view class="page-container">
+  <!-- 自定义导航栏（带返回，固定顶部） -->
+  <view class="nav-bar" style="padding-top: {{statusBarHeight}}px;">
+    <view class="nav-content" style="height: {{navBarHeight}}px;">
+      <view class="nav-back" bindtap="goBack">‹</view>
+      <text class="nav-title">血压记录</text>
+    </view>
+  </view>
+  <!-- 占位，避免内容被固定导航遮挡 -->
+  <view class="nav-spacer" style="height: {{statusBarHeight + navBarHeight}}px;"></view>
+
+  <!-- 月份分组列表 -->
+  <view class="group-list" wx:if="{{!isEmpty}}">
+    <view class="month-group" wx:for="{{groups}}" wx:key="month" wx:for-item="group">
+      <!-- 月份头部，可点击展开收起 -->
+      <view class="group-header" bindtap="toggleGroup" data-month="{{group.month}}">
+        <view class="group-title-wrap">
+          <text class="group-title">{{group.monthLabel}}</text>
+          <text class="group-count">{{group.count}}条</text>
+        </view>
+        <text class="group-arrow {{group.expanded ? 'up' : ''}}">⌄</text>
+      </view>
+
+      <!-- 记录项 -->
+      <view class="record-items" wx:if="{{group.expanded}}">
+        <view class="record-row" wx:for="{{group.list}}" wx:key="date" wx:for-item="rec">
+          <view class="record-date">
+            <text class="record-day">{{rec.dayLabel}}</text>
+          </view>
+          <view class="record-values">
+            <text class="bp-value">{{rec.systolic}}</text>
+            <text class="bp-sep">/</text>
+            <text class="bp-value">{{rec.diastolic}}</text>
+            <text class="bp-unit">mmHg</text>
+          </view>
+          <view class="record-level level-{{rec.level}}">
+            <text wx:if="{{rec.level === 'normal'}}">正常</text>
+            <text wx:elif="{{rec.level === 'high'}}">偏高</text>
+            <text wx:else>偏低</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 标识范围说明 -->
+  <view class="legend-card" wx:if="{{!isEmpty}}">
+    <text class="legend-title">血压标识说明</text>
+    <view class="legend-row">
+      <view class="legend-tag level-normal">正常</view>
+      <text class="legend-desc">收缩压 90–139 且 舒张压 60–89 mmHg</text>
+    </view>
+    <view class="legend-row">
+      <view class="legend-tag level-high">偏高</view>
+      <text class="legend-desc">收缩压 ≥140 或 舒张压 ≥90 mmHg</text>
+    </view>
+    <view class="legend-row">
+      <view class="legend-tag level-low">偏低</view>
+      <text class="legend-desc">收缩压 &lt;90 或 舒张压 &lt;60 mmHg</text>
+    </view>
+    <text class="legend-note">注：以上为孕期参考范围，仅供日常记录参考。如有不适或数值异常，请及时咨询产科医生。</text>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:else>
+    <text class="empty-emoji">🩸</text>
+    <text class="empty-text">还没有血压记录</text>
+    <text class="empty-hint">在健康记录页添加第一条吧</text>
+  </view>
+</view>

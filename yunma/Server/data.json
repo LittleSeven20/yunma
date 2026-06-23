@@ -1,0 +1,164 @@
+{
+  "users": [
+    {
+      "id": "u_1780115328515",
+      "openid": "dev_testcode123456",
+      "dueDate": "2026-03-15",
+      "lmpDate": "2025-06-08",
+      "profileUpdatedAt": 1780115328525
+    },
+    {
+      "id": "u_1782206815780",
+      "openid": "dev_0b1SFuGa1eNGXL0F",
+      "dueDate": "2026-09-15",
+      "lmpDate": "2025-12-09",
+      "profileUpdatedAt": 1780102588789
+    }
+  ],
+  "reminders": [
+    {
+      "userId": "u_1780115328515",
+      "clientId": 1001,
+      "type": "medicine",
+      "text": "吃叶酸",
+      "date": "2026-01-10",
+      "time": "08:00",
+      "repeat": "daily",
+      "done": false,
+      "deleted": false,
+      "updatedAt": 1780115328531
+    },
+    {
+      "userId": "u_1780115328515",
+      "clientId": 1002,
+      "type": "diet",
+      "text": "喝牛奶",
+      "date": "2026-01-11",
+      "time": "09:00",
+      "repeat": "once",
+      "done": false,
+      "deleted": false,
+      "updatedAt": 1780115328542
+    }
+  ],
+  "checkups": [
+    {
+      "userId": "u_1780115328515",
+      "planId": "checkup-ogtt",
+      "date": "2026-01-20",
+      "done": true,
+      "updatedAt": 1780115328542
+    },
+    {
+      "userId": "u_1782206815780",
+      "planId": "checkup-first-visit",
+      "date": "2026-01-27",
+      "done": false,
+      "updatedAt": 1782206815799
+    },
+    {
+      "userId": "u_1782206815780",
+      "planId": "checkup-archive-nt",
+      "date": "2026-03-03",
+      "done": false,
+      "updatedAt": 1782206815799
+    },
+    {
+      "userId": "u_1782206815780",
+      "planId": "checkup-down-screen",
+      "date": "2026-03-31",
+      "done": false,
+      "updatedAt": 1782206815799
+    },
+    {
+      "userId": "u_1782206815780",
+      "planId": "checkup-anomaly-scan",
+      "date": "2026-05-19",
+      "done": false,
+      "updatedAt": 1782206815799
+    },
+    {
+      "userId": "u_1782206815780",
+      "planId": "checkup-ogtt",
+      "date": "2026-05-30",
+      "done": true,
+      "updatedAt": 1780115709188
+    },
+    {
+      "userId": "u_1782206815780",
+      "planId": "checkup-week28",
+      "date": "2026-06-23",
+      "done": false,
+      "updatedAt": 1782206812140
+    },
+    {
+      "userId": "u_1782206815780",
+      "planId": "checkup-week30",
+      "date": "2026-07-07",
+      "done": false,
+      "updatedAt": 1782206815799
+    },
+    {
+      "userId": "u_1782206815780",
+      "planId": "checkup-week32",
+      "date": "2026-07-21",
+      "done": false,
+      "updatedAt": 1782206815799
+    },
+    {
+      "userId": "u_1782206815780",
+      "planId": "checkup-week34",
+      "date": "2026-08-04",
+      "done": false,
+      "updatedAt": 1782206815799
+    },
+    {
+      "userId": "u_1782206815780",
+      "planId": "checkup-week36",
+      "date": "2026-08-18",
+      "done": false,
+      "updatedAt": 1782206815799
+    },
+    {
+      "userId": "u_1782206815780",
+      "planId": "checkup-week37",
+      "date": "2026-08-25",
+      "done": false,
+      "updatedAt": 1782206815799
+    },
+    {
+      "userId": "u_1782206815780",
+      "planId": "checkup-week38",
+      "date": "2026-09-01",
+      "done": false,
+      "updatedAt": 1782206815799
+    },
+    {
+      "userId": "u_1782206815780",
+      "planId": "checkup-week39",
+      "date": "2026-09-08",
+      "done": false,
+      "updatedAt": 1782206815799
+    },
+    {
+      "userId": "u_1782206815780",
+      "planId": "checkup-week40",
+      "date": "2026-09-15",
+      "done": false,
+      "updatedAt": 1782206815799
+    }
+  ],
+  "health": [
+    {
+      "userId": "u_1780115328515",
+      "clientId": 2001,
+      "kind": "weight",
+      "value": {
+        "value": "62.5"
+      },
+      "recordedAt": 1780115328535,
+      "updatedAt": 1780115328535
+    }
+  ],
+  "products": []
+}

@@ -1,0 +1,76 @@
+<view class="page-container">
+  <!-- 自定义导航栏（固定顶部） -->
+  <view class="nav-bar" style="padding-top: {{statusBarHeight}}px;">
+    <view class="nav-content" style="height: {{navBarHeight}}px;">
+      <view class="nav-back" bindtap="goBack">‹</view>
+      <text class="nav-title">体重记录</text>
+    </view>
+  </view>
+  <view class="nav-spacer" style="height: {{statusBarHeight + navBarHeight}}px;"></view>
+
+  <!-- 概览卡 -->
+  <view class="overview-card" wx:if="{{!isEmpty}}">
+    <view class="ov-item">
+      <text class="ov-num">{{latest}}</text>
+      <text class="ov-label">当前体重(kg)</text>
+    </view>
+    <view class="ov-divider"></view>
+    <view class="ov-item">
+      <text class="ov-num">{{totalChange}}</text>
+      <text class="ov-label">累计变化(kg)</text>
+    </view>
+    <view class="ov-divider"></view>
+    <view class="ov-item">
+      <text class="ov-num">{{recordCount}}</text>
+      <text class="ov-label">记录条数</text>
+    </view>
+  </view>
+
+  <!-- 体重折线图 -->
+  <view class="chart-card" wx:if="{{!isEmpty}}">
+    <view class="range-tabs">
+      <view class="range-tab {{chartRange === 'week7' ? 'active' : ''}}" bindtap="switchRange" data-range="week7">7周</view>
+      <view class="range-tab {{chartRange === 'month' ? 'active' : ''}}" bindtap="switchRange" data-range="month">近1月</view>
+      <view class="range-tab {{chartRange === 'all' ? 'active' : ''}}" bindtap="switchRange" data-range="all">整个孕期</view>
+    </view>
+    <view class="chart-box">
+      <image wx:if="{{chart && !chart.empty}}" class="chart-img" src="{{chart.svg}}" mode="widthFix"/>
+      <view wx:else class="chart-empty-tip">
+        <text>该时间段暂无数据</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 月份分组表格 -->
+  <view class="group-list" wx:if="{{!isEmpty}}">
+    <view class="month-group" wx:for="{{groups}}" wx:key="month" wx:for-item="group">
+      <view class="group-header" bindtap="toggleGroup" data-month="{{group.month}}">
+        <view class="group-title-wrap">
+          <text class="group-title">{{group.monthLabel}}</text>
+          <text class="group-count">{{group.count}}条</text>
+        </view>
+        <text class="group-arrow {{group.expanded ? 'up' : ''}}">⌄</text>
+      </view>
+
+      <view class="table" wx:if="{{group.expanded}}">
+        <view class="table-head">
+          <text class="th th-date">日期</text>
+          <text class="th th-val">体重</text>
+          <text class="th th-change">较上次</text>
+        </view>
+        <view class="table-row" wx:for="{{group.list}}" wx:key="date" wx:for-item="rec">
+          <text class="td td-date">{{rec.dayLabel}}</text>
+          <text class="td td-val">{{rec.value}} kg</text>
+          <text class="td td-change trend-{{rec.trend}}">{{rec.change}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:else>
+    <text class="empty-emoji">⚖️</text>
+    <text class="empty-text">还没有体重记录</text>
+    <text class="empty-hint">在健康记录页添加第一条吧</text>
+  </view>
+</view>

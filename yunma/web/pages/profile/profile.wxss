@@ -1,0 +1,274 @@
+.page-container {
+  min-height: 100vh;
+  background-color: #FFF7ED;
+  padding: 0 0 calc(240rpx + env(safe-area-inset-bottom));
+}
+
+/* 导航占位 */
+.nav-placeholder {
+  width: 100%;
+}
+
+/* 头部 */
+.profile-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 40rpx 32rpx;
+  margin: 20rpx 32rpx;
+  background: linear-gradient(135deg, #FB923C, #F97316);
+  border-radius: 24rpx;
+  color: #FFF;
+}
+
+.avatar-section {
+  display: flex;
+  align-items: center;
+}
+
+.avatar {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  border: 4rpx solid rgba(255, 255, 255, 0.5);
+  margin-right: 24rpx;
+}
+
+.avatar-default {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.avatar-default .avatar-emoji {
+  font-size: 52rpx;
+}
+
+.user-week {
+  display: block;
+  font-size: 36rpx;
+  font-weight: 700;
+}
+
+.user-due {
+  display: block;
+  font-size: 24rpx;
+  opacity: 0.8;
+  margin-top: 8rpx;
+}
+
+.edit-btn {
+  padding: 10rpx 24rpx;
+  border: 1rpx solid rgba(255, 255, 255, 0.6);
+  border-radius: 24rpx;
+  font-size: 24rpx;
+}
+
+/* 菜单 */
+.menu-section {
+  margin: 20rpx 32rpx;
+  background: #FFF;
+  border-radius: 20rpx;
+  overflow: hidden;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  padding: 32rpx 28rpx;
+  border-bottom: 1rpx solid #F5F5F5;
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.menu-icon {
+  width: 48rpx;
+  font-size: 32rpx;
+  margin-right: 16rpx;
+}
+
+.menu-text {
+  flex: 1;
+  font-size: 28rpx;
+  color: #333;
+}
+
+.menu-value {
+  font-size: 24rpx;
+  color: #999;
+  margin-right: 12rpx;
+}
+
+.menu-arrow {
+  font-size: 32rpx;
+  color: #CCC;
+}
+
+/* ============================================
+   编辑预产期弹窗
+   ============================================ */
+.edit-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+  visibility: hidden;
+}
+
+.edit-modal.show {
+  visibility: visible;
+}
+
+.modal-mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.edit-modal.show .modal-mask {
+  opacity: 1;
+}
+
+.modal-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #FFFFFF;
+  border-radius: 32rpx 32rpx 0 0;
+  padding: 40rpx;
+  padding-bottom: calc(40rpx + env(safe-area-inset-bottom));
+  transform: translateY(100%);
+  transition: transform 0.3s;
+}
+
+.edit-modal.show .modal-content {
+  transform: translateY(0);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32rpx;
+}
+
+.modal-title {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #44403C;
+}
+
+.modal-close {
+  font-size: 36rpx;
+  color: #A8A29E;
+  padding: 10rpx;
+}
+
+/* 录入方式切换 */
+.mode-switch {
+  display: flex;
+  background: #FFF7ED;
+  border-radius: 40rpx;
+  padding: 8rpx;
+  margin-bottom: 32rpx;
+}
+
+.mode-item {
+  flex: 1;
+  text-align: center;
+  padding: 18rpx 0;
+  font-size: 26rpx;
+  color: #A8A29E;
+  border-radius: 32rpx;
+  transition: all 0.25s ease;
+}
+
+.mode-item.active {
+  background: linear-gradient(135deg, #FB923C, #F97316);
+  color: #FFFFFF;
+  font-weight: 500;
+}
+
+.field-label {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #44403C;
+  margin-bottom: 16rpx;
+}
+
+.date-picker {
+  display: flex;
+  align-items: center;
+  background: #FFF7ED;
+  border: 2rpx solid #FED7AA;
+  border-radius: 16rpx;
+  padding: 28rpx 24rpx;
+}
+
+.date-picker.filled {
+  border-color: #F97316;
+}
+
+.date-icon {
+  font-size: 36rpx;
+  margin-right: 16rpx;
+}
+
+.date-text {
+  flex: 1;
+  font-size: 30rpx;
+  color: #A8A29E;
+}
+
+.date-picker.filled .date-text {
+  color: #44403C;
+  font-weight: 500;
+}
+
+.date-arrow {
+  font-size: 40rpx;
+  color: #D6D3D1;
+}
+
+.edit-tip {
+  margin-top: 24rpx;
+  font-size: 24rpx;
+  color: #A8A29E;
+  line-height: 1.5;
+}
+
+.btn-save {
+  width: 100%;
+  background: linear-gradient(135deg, #FB923C, #F97316);
+  color: #FFFFFF;
+  border-radius: 44rpx;
+  padding: 26rpx;
+  font-size: 32rpx;
+  font-weight: 500;
+  border: none;
+  margin-top: 40rpx;
+  box-shadow: 0 8rpx 24rpx rgba(249, 115, 22, 0.3);
+}
+
+.btn-save::after {
+  border: none;
+}
+
+.btn-save.disabled {
+  background: #E7E5E4;
+  color: #A8A29E;
+  box-shadow: none;
+}
